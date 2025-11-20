@@ -1,8 +1,10 @@
+// DOM
+const table = document.getElementById('table')
+
 // Data
 const brandArr = [];
 const modelArr = [];
 const yearArr = [];
-const dataArr = [brandArr,modelArr,yearArr];
 
 
 // Regex
@@ -60,7 +62,7 @@ function repeatYear() {
  year()
 }
 
-// favBrandFunction()
+ favBrandFunction()
 
 // Suggestion
 
@@ -69,6 +71,14 @@ function suggest() {
  if (confirm(suggestText)) {
   favBrandFunction()
  } else {
-  console.log(dataArr)
+  for (let i = 0; i < brandArr.length; i++ ) {
+    table.innerHTML += `
+    <tr>
+    <th scope="row">${i+1}</th>
+    <td>${brandArr[i]}</td>
+     <td>${modelArr[i]}</td>
+     <td>${yearArr[i]}</td>
+   </tr>`
+  }
  }
 }
